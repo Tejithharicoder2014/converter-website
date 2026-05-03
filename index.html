@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Universal Converter</h2>
+
+<script>
+while (true) {
+    let choice = prompt(
+        "Converter Menu:\n" +
+        "1. Decimal → Binary/Octal/Hex\n" +
+        "2. Binary → Decimal\n" +
+        "3. Octal → Decimal\n" +
+        "4. Hex → Decimal\n" +
+        "5. Text → Binary\n" +
+        "6. Binary → Text\n" +
+        "7. Exit\n\n" +
+        "Enter your choice:"
+    );
+
+    if (choice === "1") {
+        let num = prompt("Enter decimal number:");
+        alert(
+            "Binary: " + Number(num).toString(2) + "\n" +
+            "Octal: " + Number(num).toString(8) + "\n" +
+            "Hex: " + Number(num).toString(16)
+        );
+
+    } else if (choice === "2") {
+        let b = prompt("Enter binary:");
+        alert("Decimal: " + parseInt(b, 2));
+
+    } else if (choice === "3") {
+        let o = prompt("Enter octal:");
+        alert("Decimal: " + parseInt(o, 8));
+
+    } else if (choice === "4") {
+        let h = prompt("Enter hex:");
+        alert("Decimal: " + parseInt(h, 16));
+
+    } else if (choice === "5") {
+        let text = prompt("Enter text:");
+        let binary = text.split('').map(c =>
+            c.charCodeAt(0).toString(2).padStart(8, '0')
+        ).join(' ');
+        alert("Binary: " + binary);
+
+    } else if (choice === "6") {
+        let binary = prompt("Enter binary (space separated):").split(' ');
+        let text = binary.map(b =>
+            String.fromCharCode(parseInt(b, 2))
+        ).join('');
+        alert("Text: " + text);
+
+    } else if (choice === "7") {
+        alert("Goodbye!");
+        break;
+
+    } else {
+        alert("Invalid choice!");
+    }
+}
+</script>
+
+</body>
+</html>
